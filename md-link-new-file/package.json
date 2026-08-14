@@ -1,0 +1,40 @@
+{
+  "name": "md-link-new-file",
+  "displayName": "MD 链接新建文件（F10）",
+  "description": "在 Markdown 中光标位于 [[名字]] 内部时按 F10，自动在工作区根目录创建 名字.md（只创建不打开，不打断当前工作）。",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "wikilink",
+    "obsidian",
+    "f10"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onCommand:mdLinkNewFile.create"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "mdLinkNewFile.create",
+        "title": "MD 链接新建文件：在根目录创建 [[名字]] 对应的 .md 文件"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "mdLinkNewFile.create",
+        "key": "f10",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ]
+  }
+}
